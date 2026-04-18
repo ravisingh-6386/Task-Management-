@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowBoard | Task Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Task Management Application</p>
+        <h1>FlowBoard</h1>
+        <p class="hero-copy">
+          Build momentum with focused planning, live task updates, and a clean
+          workflow from idea to done.
+        </p>
+      </section>
+
+      <section id="auth-section" class="card auth-card">
+        <div class="tabs" role="tablist" aria-label="Authentication tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="login-form" class="form active" autocomplete="off">
+          <label>Email</label>
+          <input type="email" name="email" required />
+          <label>Password</label>
+          <input type="password" name="password" minlength="6" required />
+          <button type="submit">Sign in</button>
+        </form>
+
+        <form id="register-form" class="form" autocomplete="off">
+          <label>Name</label>
+          <input type="text" name="name" required />
+          <label>Email</label>
+          <input type="email" name="email" required />
+          <label>Password</label>
+          <input type="password" name="password" minlength="6" required />
+          <button type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section id="app-section" class="app hidden">
+        <header class="card app-header">
+          <div>
+            <p id="welcome-label" class="welcome-label"></p>
+            <h2>Today on your board</h2>
+          </div>
+          <div class="header-actions">
+            <span id="socket-status" class="status-pill offline">Offline</span>
+            <button id="logout-btn" class="outline-btn">Logout</button>
+          </div>
+        </header>
+
+        <div class="grid-layout">
+          <article class="card">
+            <h3 id="task-form-title">Create Task</h3>
+            <form id="task-form" class="form" autocomplete="off">
+              <input type="hidden" name="taskId" />
+
+              <label>Title</label>
+              <input type="text" name="title" maxlength="120" required />
+
+              <label>Description</label>
+              <textarea name="description" rows="3"></textarea>
+
+              <div class="inline-grid">
+                <div>
+                  <label>Status</label>
+                  <select name="status">
+                    <option value="todo">To Do</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Priority</label>
+                  <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+              </div>
+
+              <label>Due Date</label>
+              <input type="date" name="dueDate" />
+
+              <div class="button-row">
+                <button type="submit" id="submit-btn">Save Task</button>
+                <button type="button" id="cancel-edit" class="outline-btn hidden">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="tasks-header">
+              <h3>Your Tasks</h3>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <ul id="tasks-list" class="tasks-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
